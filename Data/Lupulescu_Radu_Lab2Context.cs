@@ -1,0 +1,22 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using Lupulescu_Radu_Lab2.Models;
+
+namespace Lupulescu_Radu_Lab2.Data
+{
+    public class Lupulescu_Radu_Lab2Context : DbContext
+    {
+        public Lupulescu_Radu_Lab2Context (DbContextOptions<Lupulescu_Radu_Lab2Context> options)
+            : base(options)
+        {
+        }
+
+        public DbSet<Lupulescu_Radu_Lab2.Models.Book> Book { get; set; } = default!;
+        public DbSet<Lupulescu_Radu_Lab2.Models.Publisher> Publisher { get; set; } = default!;
+        public DbSet<Lupulescu_Radu_Lab2.Models.Author> Author { get; set; } = default!;
+
+    }
+}
