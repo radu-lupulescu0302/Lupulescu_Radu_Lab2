@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using static System.Reflection.Metadata.BlobBuilder;
+using System.Collections.Generic;
 
 namespace Lupulescu_Radu_Lab2.Models
 {
@@ -8,12 +8,11 @@ namespace Lupulescu_Radu_Lab2.Models
         public int ID { get; set; }
 
         [Display(Name = "First Name")]
-        public string FirstName { get; set; }
+        public string FirstName { get; set; } = string.Empty;  
 
         [Display(Name = "Last Name")]
-        public string LastName { get; set; }
+        public string LastName { get; set; } = string.Empty;   
 
-        // Navigation property
-        public ICollection<Book> Books { get; set; }
+        public ICollection<Book>? Books { get; set; }          
     }
 }

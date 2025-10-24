@@ -36,6 +36,7 @@ namespace Lupulescu_Radu_Lab2.Pages.Books
                 return NotFound();
             }
             Book = book;
+            ViewData["AuthorID"] = new SelectList(_context.Author, "ID", "LastName");
             ViewData["PublisherID"] = new SelectList(_context.Set<Publisher>(), "ID", "PublisherName");
             return Page();
         }
@@ -46,6 +47,8 @@ namespace Lupulescu_Radu_Lab2.Pages.Books
         {
             if (!ModelState.IsValid)
             {
+                ViewData["AuthorID"] = new SelectList(_context.Author, "ID", "LastName");
+                ViewData["PublisherID"] = new SelectList(_context.Set<Publisher>(), "ID", "PublisherName");
                 return Page();
             }
 
